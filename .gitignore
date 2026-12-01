@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# padrão IAlem (estrutura-projeto.md)
+!.env.example
+.segredos/
+*.log
+tests/e2e/evidencias/
+.claude/worktrees/
+.claude/settings.local.json
