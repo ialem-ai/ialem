@@ -1,15 +1,17 @@
 import { RevealItem } from "@/components/Reveal";
-import { WHATSAPP_LINK } from "@/lib/constants";
+import { WHATSAPP_IA } from "@/lib/contato";
 
-const integrations = [
+/* Ícones locais (public/images/ic-*.svg). O cdn.brandfetch.io estava bloqueado e quebrava os
+   logos também na produção (T-009); sem ícone local, fica o nome em texto. */
+const integrations: { name: string; icon: string | null; cta?: boolean }[] = [
   { name: "WhatsApp", icon: "/images/ic-whatsapp.svg" },
-  { name: "HubSpot", icon: "https://cdn.brandfetch.io/idRt0LuzRf/theme/dark/symbol.svg?c=1bxid64Mup7aczewSAYMX&t=1761193635069" },
-  { name: "Salesforce", icon: "https://cdn.brandfetch.io/idVE84WdIN/theme/dark/logo.svg?c=1bxid64Mup7aczewSAYMX&t=1667559911541" },
-  { name: "RD Station", icon: "https://cdn.brandfetch.io/idh5VzpTAM/idLhSKz_1O.svg?c=1bxid64Mup7aczewSAYMX&t=1668014040889" },
-  { name: "Pipedrive", icon: "https://cdn.brandfetch.io/idZG_U1qqs/theme/light/symbol.svg?c=1bxid64Mup7aczewSAYMX&t=1668070866511" },
-  { name: "Zapier", icon: "https://cdn.brandfetch.io/idNMs_nMA0/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1667563370395" },
-  { name: "Make", icon: "https://cdn.brandfetch.io/idVHU5hl7_/theme/dark/symbol.svg?c=1bxid64Mup7aczewSAYMX&t=1690469460472" },
-  { name: "E muito mais", icon: null },
+  { name: "HubSpot", icon: "/images/ic-hubspot.svg" },
+  { name: "Salesforce", icon: "/images/ic-salesforce.svg" },
+  { name: "RD Station", icon: "/images/ic-rdstation.svg" },
+  { name: "Pipedrive", icon: "/images/ic-pipedrive.svg" },
+  { name: "Zapier", icon: null },
+  { name: "Make", icon: null },
+  { name: "E muito mais", icon: null, cta: true },
 ];
 
 export default function Integrations() {
@@ -41,19 +43,21 @@ export default function Integrations() {
           </div>
           <div className="int-grid">
             {integrations.map((t, i) =>
-              t.icon ? (
+              !t.cta ? (
                 <RevealItem key={t.name} delay={i * 0.08} className="int">
-                  <span className="int-logo">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.icon} alt={t.name} width={28} height={28} />
-                  </span>
+                  {t.icon && (
+                    <span className="int-logo">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={t.icon} alt="" width={28} height={28} />
+                    </span>
+                  )}
                   <span className="int-name">{t.name}</span>
                 </RevealItem>
               ) : (
                 <RevealItem key={t.name} delay={i * 0.08}>
                   <a
                     className="int int-cta"
-                    href={`${WHATSAPP_LINK}?text=Oi!%20Estou%20interessado%20na%20IAlem%20e%20gostaria%20de%20saber%20se%20integra%20com%20meus%20sistemas`}
+                    href={`${WHATSAPP_IA}?text=Oi!%20Estou%20interessado%20na%20IAlem%20e%20gostaria%20de%20saber%20se%20integra%20com%20meus%20sistemas`}
                     target="_blank"
                   >
                     <span className="int-logo">

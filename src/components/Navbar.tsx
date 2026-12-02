@@ -1,12 +1,15 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import IAlemLogo from "./IAlemLogo";
-import { WHATSAPP_LINK } from "@/lib/constants";
+import { linkIA, linkProjetos, MSG_TESTE, MSG_DIAGNOSTICO, MSG_RAIOX } from "@/lib/contato";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -15,22 +18,28 @@ export default function Navbar() {
   }, []);
 
   const links = [
-    { href: "#solucao", label: "Solução" },
-    { href: "#casos", label: "Cenários" },
-    { href: "#demo", label: "Demo" },
-    { href: "#integracoes", label: "Integrações" },
-    { href: "#faq", label: "FAQ" },
+    { href: "/#estudio", label: "O estúdio" },
+    { href: "/#solucao", label: "Agentes" },
+    { href: "/sistemas", label: "Sistemas" },
+    { href: "/segunda-opiniao", label: "Segunda opinião" },
+    { href: "/casos/atelie-do-brincar", label: "Caso Ateliê" },
   ];
+  const topo = pathname.startsWith("/segunda-opiniao")
+    ? { href: linkProjetos(MSG_RAIOX), label: "Pedir o Raio-X" }
+    : pathname === "/sistemas" || pathname.startsWith("/casos")
+      ? { href: linkProjetos(MSG_DIAGNOSTICO), label: "Agendar diagnóstico" }
+      : { href: linkIA(MSG_TESTE), label: "Testar na Prática" };
+  const atual = (href: string) => (href === pathname ? "page" : undefined);
 
   return (
     <nav className={`top${scrolled ? " scrolled" : ""}`}>
-      <a href="#" className="logo" style={{ color: "var(--gold)" }}>
+      <Link href="/" className="logo" style={{ color: "var(--gold)" }} aria-label="IAlem, início">
         <IAlemLogo height={24} />
-      </a>
+      </Link>
       <ul>
         {links.map((l) => (
           <li key={l.href}>
-            <a href={l.href}>{l.label}</a>
+            <Link href={l.href} aria-current={atual(l.href)}>{l.label}</Link>
           </li>
         ))}
       </ul>
@@ -41,15 +50,15 @@ export default function Navbar() {
       >
         {mobileOpen ? "✕" : "☰"}
       </button>
-      <a href={`${WHATSAPP_LINK}?text=Oi!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20teste%20da%20IAlem%20na%20prática`} target="_blank" className="btn btn-primary btn-sm">
-        Testar na Prática
+      <a href={topo.href} target="_blank" className="btn btn-primary btn-sm">
+        {topo.label}
       </a>
 
       <div className={`nav-links-mobile${mobileOpen ? " open" : ""}`}>
         {links.map((l) => (
-          <a key={l.href} href={l.href} onClick={() => setMobileOpen(false)}>
+          <Link key={l.href} href={l.href} aria-current={atual(l.href)} onClick={() => setMobileOpen(false)}>
             {l.label}
-          </a>
+          </Link>
         ))}
       </div>
     </nav>

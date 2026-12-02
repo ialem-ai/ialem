@@ -1,5 +1,5 @@
 import { RevealItem } from "@/components/Reveal";
-import { WHATSAPP_LINK } from "@/lib/constants";
+import { linkIA, MSG_DIAGNOSTICO } from "@/lib/contato";
 
 const pairs = [
   {
@@ -29,7 +29,7 @@ export default function Solution() {
     <section id="solucao">
       <div className="wrap">
         <div className="sec-head">
-          <span className="eyebrow">Antes e depois</span>
+          <span className="eyebrow">Degrau 01 · Agente de IA</span>
           <h2>
             Atendimento de qualidade.<br />
             Processos eficientes.<br />
@@ -57,8 +57,26 @@ export default function Solution() {
           ))}
         </div>
 
+        {/* Prova do degrau 1 (ajustes-completa-t013.md, seção 7) */}
+        <div className="prova">
+          <div>
+            <div className="num">953</div>
+            <p className="num-l">pacientes atendidos com a clínica fechada, só em novembro</p>
+          </div>
+          <div>
+            <span className="eyebrow">Na prática</span>
+            <h3>Na COS, quem decide quando a IA atende é a clínica.</h3>
+            <p>
+              A COS é uma rede de clínicas odontológicas com quatro unidades. Quando a IA dividia o
+              dia com a equipe, eram mais de 3 mil conversas por mês; hoje, por escolha da clínica,
+              ela assume as noites, fins de semana e feriados, e deixa no Kommo o que a equipe precisa
+              para confirmar o horário.
+            </p>
+          </div>
+        </div>
+
         <div className="section-cta">
-          <a href={`${WHATSAPP_LINK}?text=Oi!%20Quero%20agendar%20um%20diagnóstico%20gratuito%20para%20minha%20empresa`} target="_blank" className="btn btn-ghost btn-sm">
+          <a href={linkIA(MSG_DIAGNOSTICO)} target="_blank" className="btn btn-ghost btn-sm">
             Quero isso na minha empresa →
           </a>
         </div>

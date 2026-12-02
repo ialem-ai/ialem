@@ -2,7 +2,6 @@
    APRESENTAÇÃO COMERCIAL · IAlem
    Embed do deck do Canva. Visual alinhado com /marca e /playbook.
    ============================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
   --bg: #0E0E0F;
@@ -16,9 +15,9 @@
   --gold: #C9A46B;
   --gold-soft: #A78655;
 
-  --font-serif: 'Fraunces', serif;
-  --font-sans: 'Inter Tight', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'Fira Code', monospace;
 }
 
 html, body {

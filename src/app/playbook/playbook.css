@@ -2,7 +2,6 @@
    IAlem — Playbook de Conteúdo & Presença Digital
    Inherits tokens from marca.css via same import chain
    ============================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
   --bg: #0E0E0F;
@@ -19,9 +18,9 @@
   --gold-hover: #D6B07B;
   --danger: #E05252;
   --success: #7FBF7A;
-  --font-serif: 'Fraunces', Georgia, serif;
-  --font-sans: 'Inter Tight', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'Fira Code', monospace;
   --r-card: 14px;
   --r-card-lg: 20px;
   --r-hero: 24px;

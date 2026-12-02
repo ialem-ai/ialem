@@ -4,9 +4,7 @@ const logos = [
   { src: "/images/logo-fiat.svg", alt: "Fiat", height: 40 },
   { src: "/images/logo-stellantis.svg", alt: "Stellantis", height: 32 },
   { src: "/images/logo-cos.svg", alt: "COS — Rede de Clínicas Odontológicas", height: 44 },
-  { src: "/images/logo-cooperavale.svg", alt: "CooperaVale", height: 32 },
-  { src: "/images/logo-vitrale.svg", alt: "Vitrale Imóveis", height: 32 },
-  { src: "/images/logo-dermae.svg", alt: "Dermaê", height: 32 },
+  { src: "/images/logo-atelie.png", alt: "Ateliê do Brincar", height: 44 },
 ];
 
 export default function LogoStrip() {

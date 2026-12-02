@@ -1,11 +1,14 @@
+import Link from "next/link";
 import { RevealItem } from "@/components/Reveal";
+import TelaAmpliavel from "@/components/TelaAmpliavel";
 
+/* Números da home: a tela do funil do Ateliê na moldura (clica e amplia) e, embaixo, a faixa de
+   três números (T-013, ajustes-completa-t013.md, seção 3). */
 export default function Numbers() {
   const stats = [
-    { value: "3", unit: "×", label: "mais conversas tratadas" },
-    { value: "−70", unit: "%", label: "tempo de primeira resposta" },
-    { value: "+40", unit: "%", label: "conversão de lead em reunião" },
     { value: "24", unit: "/7", label: "presença sem pausa" },
+    { value: "< 1", unit: "min", label: "até a primeira resposta" },
+    { value: "100", unit: "%", label: "das conversas registradas" },
   ];
 
   return (
@@ -13,24 +16,35 @@ export default function Numbers() {
       <div className="wrap">
         <div className="sec-head">
           <span className="eyebrow">Resultado</span>
-          <h2>Números que <em>falam</em>.</h2>
+          <h2>O que o agente garante desde o primeiro <em>dia</em>.</h2>
           <p>
-            Médias de operações ativas. Variam por setor e ponto de partida
-            — falamos disso no diagnóstico.
+            O ganho em conversão varia por operação: medimos com você a
+            partir do diagnóstico.
           </p>
         </div>
 
-        <div className="numbers-block">
-          <RevealItem delay={0} className="numbers-image">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/images/dashboard-laptop.jpeg"
-              alt="Dashboard de Automação Inteligente da IAlem em laptop — gráficos de processos automatizados, taxa de sucesso e tempo economizado"
-              loading="lazy"
-            />
+        <div className="numbers-col">
+          <RevealItem delay={0}>
+            <TelaAmpliavel
+              className=""
+              src="/images/caso/caso-funil.webp"
+              width={1960}
+              height={926}
+              sizes="(max-width: 1220px) 100vw, 1100px"
+              rotulo="Ampliar o funil do Ateliê do Brincar"
+              alt="Funil comercial do Ateliê do Brincar em quadro: cada família interessada num cartão, com a próxima ação e a data, da primeira mensagem à visita."
+            >
+              <span>
+                No Ateliê do Brincar, quem a IA atende já entra no funil, com a próxima ação para a
+                equipe. Nomes fictícios.
+              </span>
+              <Link className="link-seta" href="/casos/atelie-do-brincar">
+                Ver o caso →
+              </Link>
+            </TelaAmpliavel>
           </RevealItem>
 
-          <div className="numbers numbers-stack">
+          <div className="numbers">
             {stats.map((s, i) => (
               <RevealItem key={i} delay={0.15 + i * 0.1} className="num-cell">
                 <div className="num-big">

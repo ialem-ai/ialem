@@ -1,57 +1,83 @@
 "use client";
 
-import Image from "next/image";
+import Link from "next/link";
 import { HeroReveal, HeroChild } from "@/components/Reveal";
-import { WHATSAPP_LINK } from "@/lib/constants";
+import Simbolo from "@/components/Simbolo";
+import { linkIA, linkProjetos, MSG_TESTE, MSG_DIAGNOSTICO } from "@/lib/contato";
 
+/* Hero da versão completa (docs/design/estudio/home-completa.md, seção 1). */
 export default function Hero() {
   return (
-    <header className="hero" id="hero">
+    <header className="hero-c" id="hero">
+      <Simbolo className="simbolo" />
       <div className="wrap">
-        <HeroReveal>
-          <HeroChild>
-            <span className="eyebrow hero-eyebrow">Agência de Automação Inteligente</span>
-          </HeroChild>
-          <HeroChild>
-            <h1>
-              Leve sua empresa <em>além</em> com Inteligência Artificial, sem perder o <em>jeito humano</em>!
-            </h1>
-          </HeroChild>
-          <HeroChild>
-            <p>
-              Impulsione o seu negócio com IA — da operação ao atendimento.
-            </p>
-          </HeroChild>
-          <HeroChild>
-            <div className="hero-cta">
-              <a href={`${WHATSAPP_LINK}?text=Oi!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20teste%20da%20IAlem%20na%20prática`} target="_blank" className="btn btn-primary">
-                Testar na Prática
-              </a>
-              <a href={`${WHATSAPP_LINK}?text=Oi!%20Quero%20agendar%20um%20diagnóstico%20gratuito%20para%20minha%20empresa`} target="_blank" className="btn btn-ghost">
-                Agendar diagnóstico
-              </a>
-            </div>
-          </HeroChild>
-
-          <HeroChild>
-            <div className="hero-visual">
-              <Image
-                src="/images/hero-atendimento.png"
-                alt="Profissional satisfeita com atendimento automatizado da IAlem"
-                width={780}
-                height={440}
-                priority
-                style={{ width: "100%", height: "100%" }}
-              />
-              <div className="hero-visual-overlay">
-                <h2 className="hero-visual-headline">
-                  Seu próximo cliente<br /><em>não vai esperar.</em>
-                </h2>
+        <HeroReveal className="hero-c-grid">
+          <div>
+            <HeroChild>
+              <span className="eyebrow">Estúdio de software e automação com IA</span>
+            </HeroChild>
+            <HeroChild>
+              <h1>
+                Todo mundo tem acesso à IA.<br className="br-desk" /> Pouca gente tem um sistema <em>rodando</em> com ela.
+              </h1>
+            </HeroChild>
+            <HeroChild>
+              <p className="lede">
+                A IAlem entende o problema antes de construir, põe no ar com segurança e opera junto depois. Do agente que atende no WhatsApp ao sistema que junta a operação inteira.
+              </p>
+            </HeroChild>
+            <HeroChild>
+              <div className="acoes">
+                <a href={linkIA(MSG_TESTE)} target="_blank" className="btn btn-primary">
+                  Testar o agente na prática
+                </a>
+                <a href={linkProjetos(MSG_DIAGNOSTICO)} target="_blank" className="btn btn-ghost">
+                  Agendar diagnóstico
+                </a>
               </div>
-              <div className="hero-visual-badge">
-                <span className="dot"></span>online agora · atendendo seus clientes
-              </div>
-            </div>
+            </HeroChild>
+            <HeroChild>
+              <Link className="caso-link" href="/casos/atelie-do-brincar">
+                <b>Caso aberto</b> Uma empresa inteira conectada, sem trocar o sistema antigo →
+              </Link>
+            </HeroChild>
+          </div>
+          <HeroChild>
+            <nav aria-labelledby="por-onde">
+              <span className="mini-escada-t" id="por-onde">Por onde começar</span>
+              <ol className="mini-escada">
+                <li>
+                  <a href="#solucao">
+                    <span className="n">01</span>
+                    <span>
+                      <b>Agente de IA<span className="porta-tag">porta de entrada</span></b>
+                      <span className="d">Atende, qualifica e agenda no WhatsApp.</span>
+                    </span>
+                    <span className="seta" aria-hidden="true">→</span>
+                  </a>
+                </li>
+                <li>
+                  <Link href="/sistemas">
+                    <span className="n">02</span>
+                    <span>
+                      <b>Sistema sob medida</b>
+                      <span className="d">Junta a operação espalhada num sistema seu.</span>
+                    </span>
+                    <span className="seta" aria-hidden="true">→</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/segunda-opiniao">
+                    <span className="n">03</span>
+                    <span>
+                      <b>Segunda opinião</b>
+                      <span className="d">Revisa o que você já construiu com IA.</span>
+                    </span>
+                    <span className="seta" aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              </ol>
+            </nav>
           </HeroChild>
         </HeroReveal>
       </div>

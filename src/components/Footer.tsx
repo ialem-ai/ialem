@@ -14,17 +14,18 @@ export default function Footer() {
           </p>
         </div>
         <div>
-          <h4>Solução</h4>
+          <h4>O que fazemos</h4>
           <ul>
-            <li><a href="#">Agentes</a></li>
-            <li><a href="#">Integrações</a></li>
-            <li><a href="#">Fluxos</a></li>
+            <li><Link href="/#solucao">Agentes de IA</Link></li>
+            <li><Link href="/sistemas">Sistema sob medida</Link></li>
+            <li><Link href="/segunda-opiniao">Segunda opinião</Link></li>
           </ul>
         </div>
         <div>
           <h4>Empresa</h4>
           <ul>
-            <li><a href="#">Sobre</a></li>
+            <li><Link href="/#sobre">Sobre</Link></li>
+            <li><Link href="/casos/atelie-do-brincar">Caso Ateliê do Brincar</Link></li>
             <li><a href="#">Blog</a></li>
             <li><a href="#">Carreiras</a></li>
           </ul>
@@ -39,7 +40,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© 2026 IAlem Agência de Automação Inteligente</span>
+        <span>© 2026 IAlem · Automação Inteligente</span>
         <nav className="footer-legal" aria-label="Documentos legais">
           <Link href="/privacidade">Política de privacidade</Link>
           <Link href="/exclusao-de-dados">Exclusão de dados</Link>

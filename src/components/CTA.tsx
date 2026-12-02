@@ -1,38 +1,28 @@
-import Image from "next/image";
-import { WHATSAPP_LINK } from "@/lib/constants";
+import { linkIA, linkProjetos, MSG_TESTE, MSG_DIAGNOSTICO } from "@/lib/contato";
 
+/* Fecho da home: o .cta-big sem foto, com o brilho dourado de cima, igual aos fechos internos
+   (ajustes-completa-t013.md, seção 3). Texto da versão completa (home-completa.md, seção 13). */
 export default function CTA() {
   return (
     <section id="cta" style={{ padding: "60px 0 120px" }}>
       <div className="wrap">
-        <div className="cta-big cta-with-image">
-          <div className="cta-bg-image">
-            <Image
-              src="/images/cta-partnership.png"
-              alt="Parceria de negócios"
-              fill
-              style={{ objectFit: "cover", objectPosition: "center 55%" }}
-            />
-          </div>
-          <div className="cta-content">
-            <span className="eyebrow" style={{ justifyContent: "center", marginBottom: 22 }}>
-              Próximo passo
-            </span>
-            <h2>
-              Pronto pra ver na <em>prática</em>?
-            </h2>
-            <p>
-              Teste agora mesmo no WhatsApp ou agende um diagnóstico gratuito de 30 minutos para
-              mapear as oportunidades da sua operação.
-            </p>
-            <div className="cta-buttons" style={{ display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
-              <a href={`${WHATSAPP_LINK}?text=Oi!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20teste%20da%20IAlem%20na%20prática`} target="_blank" className="btn btn-primary">
-                Testar na prática agora
-              </a>
-              <a href={`${WHATSAPP_LINK}?text=Oi!%20Quero%20agendar%20um%20diagnóstico%20gratuito%20para%20minha%20empresa`} target="_blank" className="btn btn-ghost">
-                Agendar diagnóstico
-              </a>
-            </div>
+        <div className="cta-big">
+          <span className="eyebrow">Próximo passo</span>
+          <h2>
+            Conte o que está <em>travando</em>.
+          </h2>
+          <p>
+            Pode ser um atendimento que não dá conta, uma operação espalhada em cinco ferramentas ou
+            um projeto feito com IA que você não tem coragem de pôr no ar. Diagnóstico gratuito de 30
+            minutos com um especialista.
+          </p>
+          <div className="cta-buttons">
+            <a href={linkIA(MSG_TESTE)} target="_blank" className="btn btn-primary">
+              Testar o agente agora
+            </a>
+            <a href={linkProjetos(MSG_DIAGNOSTICO)} target="_blank" className="btn btn-ghost">
+              Agendar diagnóstico
+            </a>
           </div>
         </div>
       </div>
