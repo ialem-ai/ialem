@@ -1,7 +1,6 @@
 /* ============================================================
    IAlem — Identidade Visual · Design Tokens + Page Styles
    ============================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
   /* ── Colours ── */
@@ -26,9 +25,9 @@
   --light-fg: #1A1917;
 
   /* ── Typography ── */
-  --font-serif: 'Fraunces', Georgia, serif;
-  --font-sans: 'Inter Tight', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'Fira Code', monospace;
 
   /* ── Radii ── */
   --r-card: 14px;

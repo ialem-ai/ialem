@@ -1,5 +1,25 @@
 import type { Metadata } from "next";
+import { Fraunces, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+
+/* Fontes da marca servidas pelo próprio site (baixadas no build). */
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  display: "swap",
+  variable: "--font-fraunces",
+});
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter-tight",
+});
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jetbrains-mono",
+});
 
 /* Resolve metadataBase automatically from Vercel env or fallback */
 const getBaseUrl = () => {
@@ -12,11 +32,11 @@ const getBaseUrl = () => {
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
   title: {
-    default: "IAlem — Leve seu negócio além com IA, sem perder o jeito humano",
+    default: "IAlem · Estúdio de software e automação com IA",
     template: "%s | IAlem",
   },
   description:
-    "Agência de Automação Inteligente. Levamos seu negócio além com agentes de IA sob medida — do atendimento à operação — com time consultivo e um ponto de contato do diagnóstico à operação. Sem perder o jeito humano.",
+    "Todo mundo tem acesso à IA. Pouca gente tem um sistema rodando com ela. A IAlem é um estúdio que entende o problema, constrói, põe no ar com segurança e opera junto: do agente de WhatsApp ao sistema sob medida.",
   keywords: [
     "inteligência artificial",
     "agentes de IA",
@@ -30,6 +50,9 @@ export const metadata: Metadata = {
     "atendimento 24/7",
     "IA para empresas",
     "automação de vendas",
+    "sistema sob medida",
+    "software sob medida com IA",
+    "revisão de código gerado por IA",
   ],
   authors: [{ name: "IAlem" }],
   creator: "IAlem",
@@ -49,15 +72,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: "IAlem",
-    title: "IAlem — Leve seu negócio além com IA, sem perder o jeito humano",
+    title: "IAlem · Estúdio de software e automação com IA",
     description:
-      "Agência de Automação Inteligente. Levamos seu negócio além com agentes de IA sob medida — do atendimento à operação — com time consultivo e um ponto de contato do diagnóstico à operação. Sem perder o jeito humano.",
+      "Todo mundo tem acesso à IA. Pouca gente tem um sistema rodando com ela. A IAlem é um estúdio que entende o problema, constrói, põe no ar com segurança e opera junto: do agente de WhatsApp ao sistema sob medida.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "IAlem — Leve seu negócio além com IA, sem perder o jeito humano",
+    title: "IAlem · Estúdio de software e automação com IA",
     description:
-      "Leve seu negócio além com IA — do atendimento à operação. Agência que desenha, treina e opera agentes sob medida.",
+      "Todo mundo tem acesso à IA. Pouca gente tem um sistema rodando com ela. Estúdio de software e automação com IA.",
   },
   alternates: {
     canonical: "/",
@@ -71,7 +94,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html
+      lang="pt-BR"
+      className={`${fraunces.variable} ${interTight.variable} ${jetBrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <body suppressHydrationWarning>{children}</body>
     </html>
   );

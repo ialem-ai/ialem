@@ -1,12 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import Link from "next/link";
 import { RevealItem } from "@/components/Reveal";
 
-const faqs = [
+export type Faq = { q: string; a: ReactNode };
+
+const faqs: Faq[] = [
   {
     q: "Qual a diferença entre a IAlem e uma ferramenta de chatbot pronta?",
-    a: "Ferramenta pronta você assina, configura sozinho e adapta o seu negócio ao que ela faz. A IAlem é uma agência: a gente entende a sua operação, desenha o agente sob medida, integra aos seus sistemas e opera junto. Você fala com um gerente de conta — não com um suporte por ticket. Por isso não é R$ 500/mês: é um projeto com implantação personalizada.",
+    a: "Ferramenta pronta você assina, configura sozinho e adapta o seu negócio ao que ela faz. A IAlem é um estúdio: a gente entende a sua operação, desenha o agente sob medida, integra aos seus sistemas e opera junto. Você fala com o time que conhece a sua operação, não com um suporte por ticket. Por isso não é R$ 500/mês: é um projeto com implantação personalizada.",
   },
   {
     q: "O agente vai saber responder sobre a minha empresa?",
@@ -18,11 +21,37 @@ const faqs = [
   },
   {
     q: "A IAlem substitui meu time de atendimento?",
-    a: "Depende da sua operação. Se você tem um time, a IAlem cuida do primeiro contato, triagem e follow-up — liberando seu time para fechar negócio. Se você não tem equipe dedicada, a IAlem pode conduzir o atendimento completo de ponta a ponta, do primeiro contato ao agendamento. Ela se adapta ao tamanho e à realidade da sua empresa.",
+    a: "Depende da sua operação. Se você tem um time, a IAlem assume o primeiro contato, triagem e follow-up — liberando seu time para fechar negócio. Se você não tem equipe dedicada, a IAlem pode conduzir o atendimento completo de ponta a ponta, do primeiro contato ao agendamento. Ela se adapta ao tamanho e à realidade da sua empresa.",
   },
   {
     q: "Funciona só para vendas?",
     a: "Não. A IAlem atua em qualquer ponto de contato: agendamento, confirmação, pós-venda, NPS, mensagens transacionais, cobranças, onboarding de clientes e comunicação interna entre equipes. Onde houver conversa, a IAlem pode operar.",
+  },
+  {
+    q: "A IAlem faz só agente de IA?",
+    a: (
+      <>
+        Não. O agente costuma ser a porta de entrada. Quando a operação está
+        espalhada (agenda num sistema, funil em outro, financeiro na planilha),
+        a gente desenha e constrói um sistema sob medida que liga tudo isso, e o opera em produção. Veja como em{" "}
+        <Link className="faq-link" href="/sistemas">Sistema sob medida</Link>.
+      </>
+    ),
+  },
+  {
+    q: "Já construí um sistema com IA e travei. Vocês ajudam?",
+    a: (
+      <>
+        Ajudamos. O Raio-X de segurança e escala revisa o que você construiu e
+        responde, em português claro, se é seguro pôr no ar e se aguenta
+        crescer. Valor combinado antes, relatório na mão, e o relatório é seu. Detalhes em{" "}
+        <Link className="faq-link" href="/segunda-opiniao">Segunda opinião</Link>.
+      </>
+    ),
+  },
+  {
+    q: "Como é o acompanhamento depois que entra no ar?",
+    a: "O sistema continua com a IAlem: backup diário, certificados em dia, alerta quando algo sai do normal e ajustes com base no uso real. E um canal direto para pedir o próximo passo.",
   },
   {
     q: "E se o agente não souber responder algo?",
@@ -38,24 +67,16 @@ const faqs = [
   },
   {
     q: "Funciona no meu segmento?",
-    a: "Se sua operação tem atendimento, qualificação ou agendamento, a IAlem funciona. Já operamos em concessionárias, clínicas, cooperativas, imobiliárias, e-commerce e serviços B2B. No diagnóstico, avaliamos as oportunidades do seu setor.",
+    a: "Se sua operação tem atendimento, qualificação ou agendamento, a IAlem funciona. Já operamos com concessionária, rede de clínicas e empresa de serviços, do WhatsApp ao financeiro. No diagnóstico, avaliamos as oportunidades do seu setor.",
   },
 ];
 
-export default function FAQ() {
+export function FaqLista({ itens }: { itens: Faq[] }) {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section id="faq">
-      <div className="wrap">
-        <div className="sec-head">
-          <span className="eyebrow">Perguntas frequentes</span>
-          <h2>
-            O que você precisa <em>saber</em>.
-          </h2>
-        </div>
         <div className="faq-list">
-          {faqs.map((f, i) => (
+          {itens.map((f, i) => (
             <RevealItem key={i} delay={i * 0.06} className={`faq-item${openIdx === i ? " open" : ""}`}>
               <button
                 className="faq-q"
@@ -65,12 +86,26 @@ export default function FAQ() {
                 <span>{f.q}</span>
                 <span className="faq-icon">{openIdx === i ? "−" : "+"}</span>
               </button>
-              <div className="faq-a">
+              <div className="faq-a" inert={openIdx !== i}>
                 <p>{f.a}</p>
               </div>
             </RevealItem>
           ))}
         </div>
+  );
+}
+
+export default function FAQ() {
+  return (
+    <section id="faq">
+      <div className="wrap">
+        <div className="sec-head">
+          <span className="eyebrow">Perguntas frequentes</span>
+          <h2>
+            O que você precisa <em>saber</em>.
+          </h2>
+        </div>
+        <FaqLista itens={faqs} />
       </div>
     </section>
   );

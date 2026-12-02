@@ -1,12 +1,34 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { WHATSAPP_LINK } from "@/lib/constants";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { WHATSAPP_IA } from "@/lib/contato";
 
 export default function FloatingChat() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Array<{ id: string; type: "bot" | "cta"; text: string }>>([]);
   const [showCTA, setShowCTA] = useState(false);
+  /* Depois que a pessoa fecha, o chat não reabre sozinho na mesma visita. */
+  const fechadoPeloUsuario = useRef(false);
+  /* Aberto pela rolagem (não por clique): recolhe se o hero voltar à tela. */
+  const abertoSozinho = useRef(false);
+
+  const fechar = useCallback(() => {
+    fechadoPeloUsuario.current = true;
+    abertoSozinho.current = false;
+    setIsOpen(false);
+    setMessages([]);
+    setShowCTA(false);
+  }, []);
+
+  /* Esc fecha o chat (achado da T-005; ajustes-completa-t008.md, seção 3). */
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") fechar();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen, fechar]);
 
   useEffect(() => {
     if (isOpen && messages.length === 0) {
@@ -33,9 +55,23 @@ export default function FloatingChat() {
 
   useEffect(() => {
     const handleScroll = () => {
-      // Find FAQ section by id
+      /* Só abre sozinho depois que o hero saiu da tela: a 1440 o balão cobria
+         "Por onde começar" (ajustes-completa-t008.md, seção 3). */
+      const hero = document.getElementById("hero");
+      const heroNaTela = !!hero && hero.getBoundingClientRect().bottom > 0;
+      if (heroNaTela) {
+        if (abertoSozinho.current && isOpen) {
+          abertoSozinho.current = false;
+          setIsOpen(false);
+          setMessages([]);
+          setShowCTA(false);
+        }
+        return;
+      }
+
       const faqSection = document.getElementById("faq");
       if (!faqSection) return;
+      if (fechadoPeloUsuario.current) return;
 
       const faqRect = faqSection.getBoundingClientRect();
       const faqBottom = faqRect.bottom;
@@ -43,6 +79,7 @@ export default function FloatingChat() {
 
       // Open chat when user scrolls to the FAQ section (bottom of FAQ near top of viewport)
       if (faqBottom < windowHeight * 0.4 && !isOpen) {
+        abertoSozinho.current = true;
         setIsOpen(true);
       }
     };
@@ -55,7 +92,7 @@ export default function FloatingChat() {
     const text = "Oi! Vim pelo site e quero fazer um teste da IAlem na prática";
     const encodedText = encodeURIComponent(text);
     window.open(
-      `${WHATSAPP_LINK}?text=${encodedText}`,
+      `${WHATSAPP_IA}?text=${encodedText}`,
       "_blank"
     );
   };
@@ -64,7 +101,11 @@ export default function FloatingChat() {
     <>
       {/* Botão flutuante */}
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => {
+          if (isOpen) return fechar();
+          abertoSozinho.current = false;
+          setIsOpen(true);
+        }}
         className="floating-chat-btn"
         aria-label="Abrir chat com IAlem"
         title="Abrir chat"
@@ -102,11 +143,7 @@ export default function FloatingChat() {
               </div>
             </div>
             <button
-              onClick={() => {
-                setIsOpen(false);
-                setMessages([]);
-                setShowCTA(false);
-              }}
+              onClick={fechar}
               className="floating-chat-close"
               aria-label="Fechar chat"
             >
