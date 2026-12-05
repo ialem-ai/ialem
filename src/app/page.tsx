@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import LogoStrip from "@/components/LogoStrip";
+import ProvedorMeta from "@/components/ProvedorMeta";
 import Solution from "@/components/Solution";
 import LiveDemo from "@/components/LiveDemo";
 import Numbers from "@/components/Numbers";
@@ -20,6 +21,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Reveal><LogoStrip /></Reveal>
+      <Reveal><ProvedorMeta /></Reveal>
       <About />
       <Reveal><Solution /></Reveal>
       <Reveal><UseCases /></Reveal>
