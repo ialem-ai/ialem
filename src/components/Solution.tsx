@@ -4,7 +4,7 @@ import { linkIA, MSG_DIAGNOSTICO } from "@/lib/contato";
 const pairs = [
   {
     hoje: "Clientes esperam horas — ou dias — por respostas que poderiam ser instantâneas. No WhatsApp, no e-mail, no site.",
-    ialem: "Atendimento imediato, 24/7, na voz da sua marca. O agente resolve o que pode e escala para o humano certo quando precisa.",
+    ialem: "Responde na hora, a qualquer hora, inclusive à noite, no domingo e no feriado, na voz da sua marca. O agente resolve o que pode e passa para a pessoa certa da equipe quando precisa.",
   },
   {
     hoje: "Seu time repete as mesmas tarefas todo dia: confirmar agenda, enviar boleto, responder dúvidas básicas, copiar dados entre sistemas.",
@@ -61,16 +61,16 @@ export default function Solution() {
         <div className="prova">
           <div>
             <div className="num">953</div>
-            <p className="num-l">pacientes atendidos com a clínica fechada, só em novembro</p>
+            <p className="num-l">pacientes tiveram resposta no WhatsApp com a clínica fechada. Só em novembro.</p>
           </div>
           <div>
             <span className="eyebrow">Na prática</span>
-            <h3>Na COS, quem decide quando a IA atende é a clínica.</h3>
+            <h3>Na COS, quem decide quando a IA responde é a clínica.</h3>
             <p>
-              A COS é uma rede de clínicas odontológicas com quatro unidades. Quando a IA dividia o
-              dia com a equipe, eram mais de 3 mil conversas por mês; hoje, por escolha da clínica,
-              ela assume as noites, fins de semana e feriados, e deixa no Kommo o que a equipe precisa
-              para confirmar o horário.
+              A COS é uma rede de clínicas odontológicas com quatro unidades. Por escolha da clínica,
+              a IA assume o WhatsApp à noite, no domingo e no feriado: responde na hora, só com as
+              informações que a clínica autorizou, e deixa registrado o que a equipe precisa para
+              confirmar o horário no dia seguinte.
             </p>
           </div>
         </div>

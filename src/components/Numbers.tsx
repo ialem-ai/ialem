@@ -3,12 +3,10 @@ import { RevealItem } from "@/components/Reveal";
 import TelaAmpliavel from "@/components/TelaAmpliavel";
 
 /* Números da home: a tela do funil do Ateliê na moldura (clica e amplia) e, embaixo, a faixa de
-   três números (T-013, ajustes-completa-t013.md, seção 3). */
+   números (T-013, ajustes-completa-t013.md, seção 3; 24/7, "< 1 min" e "100%" saíram em 09/12, recado do marketing). */
 export default function Numbers() {
   const stats = [
-    { value: "24", unit: "/7", label: "presença sem pausa" },
-    { value: "< 1", unit: "min", label: "até a primeira resposta" },
-    { value: "100", unit: "%", label: "das conversas registradas" },
+    { value: "Na hora", unit: "", label: "a resposta, inclusive à noite, no domingo e no feriado" },
   ];
 
   return (
