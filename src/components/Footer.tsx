@@ -1,5 +1,6 @@
 import Link from "next/link";
 import IAlemLogo from "./IAlemLogo";
+import EmailLink from "./EmailLink";
 
 export default function Footer() {
   return (
@@ -33,7 +34,7 @@ export default function Footer() {
         <div>
           <h4>Contato</h4>
           <ul>
-            <li><a href="mailto:contato@ialem.ai">contato@ialem.ai</a></li>
+            <li><EmailLink>E-mail</EmailLink></li>
             <li><a href="#">WhatsApp</a></li>
             <li><a href="#">LinkedIn</a></li>
           </ul>
