@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     "automação comercial",
     "CRM",
     "agendamento automático",
-    "atendimento 24/7",
+    "atendimento fora do horário",
     "IA para empresas",
     "automação de vendas",
     "sistema sob medida",

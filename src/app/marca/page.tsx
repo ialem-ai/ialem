@@ -2043,7 +2043,7 @@ export default function MarcaPage() {
             <div className="scale-row s-h3">
               <div className="scale-label">H3 · 26px</div>
               <div className="sample">
-                Atendimento imediato, 24/7, na voz da sua marca.
+                Responde na hora, a qualquer hora, na voz da sua marca.
               </div>
             </div>
             <div className="scale-row s-body">
@@ -2127,7 +2127,7 @@ export default function MarcaPage() {
                 <div className="d-row depois">
                   <span className="d-key">C/ IAlem</span>
                   <span className="d-val">
-                    Atendimento imediato, 24/7, na voz da sua marca.
+                    Responde na hora, a qualquer hora, na voz da sua marca.
                   </span>
                 </div>
               </div>
