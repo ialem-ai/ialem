@@ -1,8 +1,8 @@
-/* Destinos de WhatsApp do site. IA = agente que atende (teste, demo, chat). Projetos = conversa com o Junior
-   (diagnóstico, Raio-X, construir). */
+/* Destinos de WhatsApp do site. IA = agente que atende (teste, demo, chat). Projetos = diagnóstico, Raio-X,
+   construir. Desde 20/12/2026 os dois vão para a linha da IA, (69) 99207-4081 (Junior: "Vamos trocar o telefone
+   no site também"); a IA reconhece a origem pelo texto da mensagem, por isso as mensagens de projetos ficam. */
 const NUMERO_IA = "5569992074081";
-// WhatsApp do Junior (02/12/2026); trocar pelo número comercial exclusivo quando existir (backlog)
-const NUMERO_PROJETOS = "5569992710094";
+const NUMERO_PROJETOS = NUMERO_IA;
 
 export const WHATSAPP_IA = `https://wa.me/${NUMERO_IA}`;
 export const WHATSAPP_PROJETOS = `https://wa.me/${NUMERO_PROJETOS}`;
