@@ -41,7 +41,7 @@ export default function PrivacidadePage() {
       <div className="legal-head">
         <p className="eyebrow">Documento legal</p>
         <h1>Política de privacidade</h1>
-        <p className="legal-updated">Última atualização: 15 de novembro de 2026</p>
+        <p className="legal-updated">Última atualização: 24 de dezembro de 2026</p>
         <p className="legal-lede">
           Esta política explica como a IAlem trata os dados de quem fala com a gente pelo WhatsApp,
           pelo Instagram ou pelo site. Se tiver dúvida, escreva para <Mail />.
@@ -72,6 +72,14 @@ export default function PrivacidadePage() {
           </p>
           <p>
             Nosso canal para qualquer assunto de privacidade é o e-mail <strong><Mail /></strong>.
+          </p>
+          <p>
+            O aplicativo IAlem Arquivos, que liga o sistema de uma empresa ao Google Drive dela, tem
+            uma política própria:{" "}
+            <a href="https://www.ialem.ai/arquivos/privacidade">
+              Política de privacidade do IAlem Arquivos
+            </a>
+            .
           </p>
         </section>
 

@@ -27,6 +27,7 @@
   line-height: 1.08; letter-spacing: -.025em; margin-bottom: 18px;
 }
 .legal-updated { font-family: var(--font-jetbrains-mono), 'Fira Code', monospace; font-size: 12px; letter-spacing: .05em; color: var(--text-dim); }
+.legal-pendente { background: var(--gold); color: var(--bg); font-weight: 600; padding: 2px 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .legal-lede { font-size: 18px; line-height: 1.6; color: var(--text); opacity: .92; margin-top: 28px; max-width: 60ch; }
 
 .legal-toc { grid-column: 1; grid-row: 1 / span 2; align-self: start; position: sticky; top: 32px; padding-top: 6px; }
@@ -84,6 +85,11 @@
   padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line-soft);
 }
 .legal-table td:last-child, .legal-table th:last-child { padding-right: 0; }
+
+/* /arquivos: link da política separado do texto e respiro depois da lista */
+.legal-sec .legal-policy { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); }
+.legal-sec .legal-policy a { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; font-weight: 500; }
+#como-funciona ol + p { margin-top: 28px; }
 
 @media (max-width: 1099px) {
   .legal { grid-template-columns: minmax(0, 680px); justify-content: center; gap: 0; padding: 56px 40px 96px; }
