@@ -29,7 +29,6 @@ export default function Footer() {
             <li><Link href="/#sobre">Sobre</Link></li>
             <li><Link href="/casos/atelie-do-brincar">Caso Ateliê do Brincar</Link></li>
             <li><a href="#">Blog</a></li>
-            <li><a href="#">Carreiras</a></li>
           </ul>
         </div>
         <div>
