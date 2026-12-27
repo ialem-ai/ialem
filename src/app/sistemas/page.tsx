@@ -115,10 +115,10 @@ export default function SistemasPage() {
                 decoding="async"
               />
             </div>
-            <div className="pairs">
+            <div className="pairs quadro">
               {pares.map(([hoje, com]) => (
                 <div className="pair" key={hoje}>
-                  <div className="pair-cell hoje">
+                  <div className="pair-cell pair-l hoje">
                     <span className="tag">Hoje</span>
                     <div className="pair-txt">{hoje}</div>
                   </div>
@@ -133,14 +133,7 @@ export default function SistemasPage() {
           </div>
         </section>
 
-        <section
-          id="o-que-muda"
-          style={{
-            background: "var(--surface)",
-            borderTop: "1px solid var(--line)",
-            borderBottom: "1px solid var(--line)",
-          }}
-        >
+        <section id="o-que-muda" className="faixa-clara">
           <div className="wrap">
             <SecHead
               rotulo="O que muda para o dono"
@@ -214,7 +207,7 @@ export default function SistemasPage() {
           </div>
         </section>
 
-        <section id="para-quem" style={{ borderTop: "1px solid var(--line-soft)" }}>
+        <section id="para-quem">
           <div className="wrap">
             <SecHead
               rotulo="Quando faz sentido"

@@ -132,7 +132,7 @@ const grupos: Grupo[] = [
 ];
 
 /* Telas de cada grupo, depois dos pares e dos textos com fio (ajustes-completa-t013.md, 1.2 e 1.3) */
-const SIZES_LARGA = "(max-width: 1040px) 100vw, 980px";
+const SIZES_LARGA = "(max-width: 1200px) 100vw, 1120px";
 
 function Telas({ id }: { id: string }) {
   if (id === "gestao")
@@ -332,14 +332,7 @@ export default function CasoAteliePage() {
           </div>
         </section>
 
-        <section
-          id="marca"
-          style={{
-            background: "var(--surface)",
-            borderTop: "1px solid var(--line)",
-            borderBottom: "1px solid var(--line)",
-          }}
-        >
+        <section id="marca" className="faixa-clara">
           <div className="wrap">
             <SecHead
               rotulo="A marca do cliente"

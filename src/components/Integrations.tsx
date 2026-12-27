@@ -16,14 +16,7 @@ const integrations: { name: string; icon: string | null; cta?: boolean }[] = [
 
 export default function Integrations() {
   return (
-    <section
-      id="integracoes"
-      style={{
-        background: "var(--surface)",
-        borderTop: "1px solid var(--line)",
-        borderBottom: "1px solid var(--line)",
-      }}
-    >
+    <section id="integracoes" className="faixa-clara">
       <div className="wrap">
         <div className="integrations">
           <div className="int-left">
@@ -31,7 +24,7 @@ export default function Integrations() {
               Integrações
             </span>
             <h3>
-              Sem trocar nada.<br /><em>A IAlem se integra e automatiza seus sistemas.</em>
+              Sem trocar nada.<br />A IAlem se <em>integra</em> e automatiza seus sistemas.
             </h3>
             <p>
               WhatsApp, CRMs, ERPs, planilhas, APIs. A IAlem se integra às ferramentas que sua

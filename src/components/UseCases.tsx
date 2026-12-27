@@ -46,11 +46,7 @@ export default function UseCases() {
   ];
 
   return (
-    <section
-      id="casos"
-      className="cases-section"
-      style={{ background: "var(--surface)", paddingBottom: 0 }}
-    >
+    <section id="casos" className="cases-section faixa-clara">
       <div className="wrap">
         <div className="sec-head">
           <span className="eyebrow">Casos de uso</span>
