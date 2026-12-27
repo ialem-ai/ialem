@@ -115,14 +115,7 @@ export default function SegundaOpiniaoPage() {
           </div>
         </section>
 
-        <section
-          id="o-que-responde"
-          style={{
-            background: "var(--surface)",
-            borderTop: "1px solid var(--line)",
-            borderBottom: "1px solid var(--line)",
-          }}
-        >
+        <section id="o-que-responde" className="faixa-clara">
           <div className="wrap">
             <SecHead
               rotulo="Raio-X de segurança e escala"
@@ -184,7 +177,7 @@ export default function SegundaOpiniaoPage() {
           </div>
         </section>
 
-        <section id="contexto" style={{ borderTop: "1px solid var(--line-soft)" }}>
+        <section id="contexto">
           <div className="wrap">
             <SecHead
               rotulo="Por que revisar"

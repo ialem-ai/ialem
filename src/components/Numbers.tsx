@@ -28,7 +28,7 @@ export default function Numbers() {
               src="/images/caso/caso-funil.webp"
               width={1960}
               height={926}
-              sizes="(max-width: 1220px) 100vw, 1100px"
+              sizes="(max-width: 1200px) 100vw, 1120px"
               rotulo="Ampliar o funil do Ateliê do Brincar"
               alt="Funil comercial do Ateliê do Brincar em quadro: cada família interessada num cartão, com a próxima ação e a data, da primeira mensagem à visita."
             >

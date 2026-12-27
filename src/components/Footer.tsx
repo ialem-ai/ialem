@@ -1,6 +1,7 @@
 import Link from "next/link";
 import IAlemLogo from "./IAlemLogo";
 import EmailLink from "./EmailLink";
+import { linkIA, MSG_DIAGNOSTICO } from "@/lib/contato";
 
 export default function Footer() {
   return (
@@ -11,7 +12,7 @@ export default function Footer() {
             <IAlemLogo height={22} />
           </div>
           <p className="footer-tag">
-            Leve seu negócio além.
+            Leve seu negócio <em>além</em>.
           </p>
         </div>
         <div>
@@ -35,8 +36,8 @@ export default function Footer() {
           <h4>Contato</h4>
           <ul>
             <li><EmailLink>E-mail</EmailLink></li>
-            <li><a href="#">WhatsApp</a></li>
-            <li><a href="#">LinkedIn</a></li>
+            <li><a href={linkIA(MSG_DIAGNOSTICO)} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><a href="https://www.linkedin.com/company/ialem-ai" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           </ul>
         </div>
       </div>

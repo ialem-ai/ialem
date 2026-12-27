@@ -33,7 +33,7 @@ export default function Solution() {
           <h2>
             Atendimento de qualidade.<br />
             Processos eficientes.<br />
-            <em>Muito mais resultados</em>.
+            Muito mais <em>resultados</em>.
           </h2>
           <p>
             Atendimento lento, tarefas repetitivas, leads perdidos — não é falta de vontade do time,
@@ -41,21 +41,22 @@ export default function Solution() {
           </p>
         </div>
 
-        <div className="pairs">
+        {/* Quadro único: uma entrada só, para o quadro inteiro */}
+        <RevealItem className="pairs quadro">
           {pairs.map((p, i) => (
-            <RevealItem key={i} delay={0} className="pair">
+            <div key={i} className="pair">
               <div className="pair-cell pair-l hoje">
                 <span className="tag">Hoje</span>
                 <div className="pair-txt">{p.hoje}</div>
               </div>
-              <div className="pair-arrow">→</div>
+              <div className="pair-arrow" aria-hidden="true">→</div>
               <div className="pair-cell destrava">
                 <span className="tag">Com a IAlem</span>
                 <div className="pair-txt">{p.ialem}</div>
               </div>
-            </RevealItem>
+            </div>
           ))}
-        </div>
+        </RevealItem>
 
         {/* Prova do degrau 1 (ajustes-completa-t013.md, seção 7) */}
         <div className="prova">

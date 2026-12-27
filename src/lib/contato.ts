@@ -13,3 +13,6 @@ export const MSG_RAIOX = "Oi! Quero saber do Raio-X de segurança e escala para 
 
 export const linkIA = (msg: string) => `${WHATSAPP_IA}?text=${encodeURIComponent(msg)}`;
 export const linkProjetos = (msg: string) => `${WHATSAPP_PROJETOS}?text=${encodeURIComponent(msg)}`;
+
+/* E-mail de privacidade das páginas do app IAlem Arquivos; o mesmo endereço de /privacidade. */
+export const EMAIL_PRIVACIDADE = "ialemautomacao@gmail.com";

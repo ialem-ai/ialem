@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback, useEffect } from "react";
+import { useState, useRef, useCallback, useEffect, type ReactNode } from "react";
 import IAlemIcon from "./IAlemIcon";
 import { linkIA, MSG_TESTE } from "@/lib/contato";
 
@@ -11,7 +11,8 @@ interface Turn {
 
 interface Scenario {
   name: string;
-  icon: string;
+  /* traços do ícone (24×24), desenhados como os de Casos de uso */
+  icon: ReactNode;
   title: string;
   subtitle: string;
   turns: Turn[];
@@ -20,7 +21,7 @@ interface Scenario {
 const SCENARIOS: Scenario[] = [
   {
     name: "Sua Empresa · Concessionária",
-    icon: "🚗",
+    icon: <><path d="M4 16v-4l2-5h12l2 5v4z" /><path d="M4 12h16" /><circle cx="7.5" cy="17" r="1.8" /><circle cx="16.5" cy="17" r="1.8" /></>,
     title: "Concessionária",
     subtitle: "Test drive + pré-aprovação",
     turns: [
@@ -34,7 +35,7 @@ const SCENARIOS: Scenario[] = [
   },
   {
     name: "Sua Empresa · Clínica",
-    icon: "⚕️",
+    icon: <><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M12 8.5v7M8.5 12h7" /></>,
     title: "Clínica",
     subtitle: "Agendamento e dúvidas",
     turns: [
@@ -48,7 +49,7 @@ const SCENARIOS: Scenario[] = [
   },
   {
     name: "Sua Empresa · E-commerce",
-    icon: "🛍️",
+    icon: <><path d="M5 8h14l1 12H4z" /><path d="M9 11V7a3 3 0 0 1 6 0v4" /></>,
     title: "Loja Virtual",
     subtitle: "Campanha e consulta de estoque",
     turns: [
@@ -62,7 +63,7 @@ const SCENARIOS: Scenario[] = [
   },
   {
     name: "Sua Empresa · Imobiliária",
-    icon: "🏢",
+    icon: <><path d="M5 21V4h10v17M15 9h4v12M3 21h18" /><path d="M8.5 8h3M8.5 12h3M8.5 16h3" /></>,
     title: "Imobiliária",
     subtitle: "Captação por interesse",
     turns: [
@@ -76,7 +77,7 @@ const SCENARIOS: Scenario[] = [
   },
   {
     name: "Sua Empresa · Serviços Financeiros",
-    icon: "🏦",
+    icon: <path d="M3 9l9-5 9 5zM5 9v8M10 9v8M14 9v8M19 9v8M3 20h18" />,
     title: "Financeiro",
     subtitle: "Oferta proativa de crédito",
     turns: [
@@ -89,7 +90,7 @@ const SCENARIOS: Scenario[] = [
   },
   {
     name: "Sua Empresa · Advocacia",
-    icon: "⚖️",
+    icon: <><path d="M12 4v16M8 20h8M5 7h14" /><path d="M5 7l-2.5 6h5zM19 7l-2.5 6h5z" /></>,
     title: "Advocacia",
     subtitle: "Andamento de processo",
     turns: [
@@ -207,19 +208,12 @@ export default function LiveDemo() {
   };
 
   return (
-    <section
-      id="demo"
-      ref={sectionRef}
-      style={{
-        background: "var(--surface)",
-        borderBottom: "1px solid var(--line)",
-      }}
-    >
+    <section id="demo" ref={sectionRef} className="faixa-clara">
       <div className="wrap">
         <div className="sec-head">
           <span className="eyebrow">Demo ao vivo</span>
           <h2>
-            Melhor do que descrever<br />é <em>ver na prática</em>.
+            Melhor do que descrever<br />é ver na <em>prática</em>.
           </h2>
           <p>
             Escolha um cenário ao lado e assista à conversa acontecer, exatamente como
@@ -235,7 +229,11 @@ export default function LiveDemo() {
                 className={`scen${i === activeIdx ? " active" : ""}`}
                 onClick={() => handleScenarioClick(i)}
               >
-                <span className="scen-ic">{sc.icon}</span>
+                <span className="scen-ic">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    {sc.icon}
+                  </svg>
+                </span>
                 <div>
                   <div className="scen-t">{sc.title}</div>
                   <div className="scen-s">{sc.subtitle}</div>

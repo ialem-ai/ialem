@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import IAlemIcon from "./IAlemIcon";
 import { WHATSAPP_IA } from "@/lib/contato";
 
 export default function FloatingChat() {
@@ -38,7 +39,7 @@ export default function FloatingChat() {
           {
             id: "1",
             type: "bot",
-            text: "Oi! 👋 Somos a IAlem. Quer ver como a IA pode automatizar seu atendimento e operação?",
+            text: "Oi! Somos a IAlem. Quer ver como a IA pode automatizar seu atendimento e operação?",
           },
         ]);
 
@@ -110,18 +111,7 @@ export default function FloatingChat() {
         aria-label="Abrir chat com IAlem"
         title="Abrir chat"
       >
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-        </svg>
+        <IAlemIcon size={30} fill="#C9A46B" />
       </button>
 
       {/* Chat window */}

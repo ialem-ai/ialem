@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import Simbolo from "@/components/Simbolo";
 
 /* Peças das páginas internas do estúdio. Desde a T-009 (docs/design/estudio/ajustes-completa-t008.md,
    seção 2) todas usam os componentes da home original: .hero, .sec-head, .steps, .cta-big.
@@ -23,6 +24,7 @@ export function Abertura({
 }) {
   return (
     <header className="hero">
+      <Simbolo className="simbolo-agua" />
       <div className="wrap">
         <span className="eyebrow hero-eyebrow">{rotulo}</span>
         <h1>{titulo}</h1>
@@ -35,7 +37,7 @@ export function Abertura({
   );
 }
 
-/* Cabeça de seção: o .sec-head original (centrado, máx. 720, H2 56, apoio 17). */
+/* Cabeça de seção: o .sec-head (à esquerda, H2 56, apoio 17). */
 export function SecHead({
   rotulo,
   titulo,
@@ -56,7 +58,7 @@ export function SecHead({
 
 export type ItemNumerado = { n: string; titulo: string; texto: string };
 
-/* Cartões numerados: o .steps original (número Fraunces itálico 72, h3 26, texto 15). */
+/* Cartões numerados: o .steps (número em mono 11, h3 22, texto 16). */
 export function Passos({ itens }: { itens: ItemNumerado[] }) {
   return (
     <div className="steps">
